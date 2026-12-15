@@ -1,0 +1,13 @@
+LOCAL
+1. Extract this folder.
+2. Open a terminal in the folder containing index.html.
+3. Run: python -m http.server 4173
+4. Visit: http://localhost:4173
+
+CLOUDFLARE PAGES
+1. Create a Pages project.
+2. Upload the contents of this folder using Direct Upload, or connect the folder in a Git repository.
+3. Set no build command and no build output directory (static root).
+4. Deploy. The entry page is index.html.
+
+The enquiry form opens a mailto draft. Add a real backend or CRM endpoint before using it as a server-submitted lead form.
