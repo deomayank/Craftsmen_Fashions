@@ -66,15 +66,9 @@
   const pageProgress = $('#pageProgress');
   let scrollQueued = false;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  const sectionProgress = (element) => {
-    const rect = element.getBoundingClientRect();
-    const travel = rect.height - window.innerHeight;
-    if (travel <= 0) return 0;
-    return clamp(-rect.top / travel, 0, 0.999999);
-  };
 
-  let activeCollection = -1;
-  let activeProcess = -1;
+  let activeCollection = 0;
+  let activeProcess = 0;
   const lookImage = $('#lookImage');
   const lookImageWrap = $('#lookImageWrap');
 
@@ -138,19 +132,15 @@
     preloadImage(processSteps[(index + 1) % processSteps.length].image);
   }
 
+  // Initialise at first slide (no scroll-driven progression anymore)
+  setCollection(0, true);
+  setProcess(0, true);
+
+  // Page progress bar only
   function updateScroll() {
     scrollQueued = false;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     pageProgress.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
-
-    const collectionScroll = $('#collectionScroll');
-    const collectionP = sectionProgress(collectionScroll);
-    const collectionIndex = Math.floor(collectionP * 5);
-    setCollection(collectionIndex);
-
-    const processScroll = $('#processScroll');
-    const processP = sectionProgress(processScroll);
-    setProcess(Math.floor(processP * 6));
   }
 
   function requestScrollUpdate() {
@@ -162,39 +152,42 @@
   window.addEventListener('resize', requestScrollUpdate);
   requestScrollUpdate();
 
-  // Land squarely in the middle of each segment so rounding never pushes it back by 1.
-  function scrollToSegment(section, index, count) {
-    const rect = section.getBoundingClientRect();
-    const absoluteTop = window.scrollY + rect.top;
-    const usable = section.offsetHeight - window.innerHeight;
-    const fraction = index <= 0 ? 0 : (index + 0.5) / count;
-    const target = absoluteTop + (usable * fraction);
-    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
-  }
-
-  $$('#collectionSelector button').forEach(button => {
-    button.addEventListener('click', () => scrollToSegment($('#collectionScroll'), Number(button.dataset.collection), 5));
+  // Collection arrow navigation (circular)
+  document.getElementById('collectionPrev')?.addEventListener('click', () => {
+    setCollection((activeCollection - 1 + collections.length) % collections.length);
   });
+  document.getElementById('collectionNext')?.addEventListener('click', () => {
+    setCollection((activeCollection + 1) % collections.length);
+  });
+
+  // Process arrow navigation (circular)
+  document.getElementById('processPrev')?.addEventListener('click', () => {
+    setProcess((activeProcess - 1 + processSteps.length) % processSteps.length);
+  });
+  document.getElementById('processNext')?.addEventListener('click', () => {
+    setProcess((activeProcess + 1) % processSteps.length);
+  });
+
+  // Numbered selector buttons (direct jump, no scroll)
+  $$('#collectionSelector button').forEach(button => {
+    button.addEventListener('click', () => setCollection(Number(button.dataset.collection)));
+  });
+
+  // Rail links: jump to that category + bring user back up to stage
   $$('[data-collection-link]').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
-      scrollToSegment($('#collectionScroll'), Number(link.dataset.collectionLink), 5);
+      setCollection(Number(link.dataset.collectionLink));
+      document.getElementById('collectionStage').scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
     });
-  });
-  $$('#processStepNav button').forEach(button => {
-    button.addEventListener('click', () => scrollToSegment($('#processScroll'), Number(button.dataset.process), 6));
   });
 
-  // Skip buttons
-  document.getElementById('skipCollection')?.addEventListener('click', () => {
-    document.querySelector('#process')?.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth'
-    });
-  });
-  document.getElementById('skipProcess')?.addEventListener('click', () => {
-    document.querySelector('#network')?.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth'
-    });
+  // Process step nav buttons (direct jump, no scroll)
+  $$('#processStepNav button').forEach(button => {
+    button.addEventListener('click', () => setProcess(Number(button.dataset.process)));
   });
 
   // Mobile navigation.
