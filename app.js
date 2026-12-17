@@ -5,6 +5,12 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const preloadImage = (src) => {
+    if (!src) return;
+    const img = new Image();
+    img.src = src;
+  };
+
   const collections = [
     {
       name: 'T-shirts',
@@ -100,6 +106,7 @@
 
     $('#lookProgress').style.width = `${((index + 1) / 5) * 100}%`;
     activeCollection = index;
+    preloadImage(collections[(index + 1) % collections.length].images[0]);
   }
 
   function setProcess(index, force = false) {
@@ -128,6 +135,7 @@
       panel.classList.remove('changing');
     }, reduceMotion ? 0 : 360);
     activeProcess = index;
+    preloadImage(processSteps[(index + 1) % processSteps.length].image);
   }
 
   function updateScroll() {
@@ -177,6 +185,18 @@
     button.addEventListener('click', () => scrollToSegment($('#processScroll'), Number(button.dataset.process), 6));
   });
 
+  // Skip buttons
+  document.getElementById('skipCollection')?.addEventListener('click', () => {
+    document.querySelector('#process')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  });
+  document.getElementById('skipProcess')?.addEventListener('click', () => {
+    document.querySelector('#network')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  });
+
   // Mobile navigation.
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
@@ -208,4 +228,18 @@
     ].join('\n');
     window.location.href = `mailto:craftsmenfashions@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
+
+  // Warm the cache for all collection & process images when the browser is idle.
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
+  idle(() => {
+    collections.forEach((item) => item.images.forEach(preloadImage));
+    processSteps.forEach((step) => preloadImage(step.image));
+  });
+
+  // Register service worker for fast repeat-visit image caching.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
 })();
