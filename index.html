@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#171717">
   <meta name="description" content="Craftsmen Fashions is a Pune-based B2B apparel manufacturing, sourcing and product-development partner for modern clothing brands. T-shirts, track pants, joggers, jackets and hoodies.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Craftsmen Fashions — Your Vision. Our Craftsmanship.">
@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Cpath d='M45 18a19 19 0 1 0 0 28' fill='none' stroke='%23c8a36a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171717'/%3E%3Cpath d='M45 18a19 19 0 1 0 0 28' fill='none' stroke='%23a31c1b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/hero-editorial.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/runway-tee-01.webp?v=4" fetchpriority="low">
   <link rel="stylesheet" href="styles.css?v=6">
   <script src="app.js?v=5" defer></script>
   <script type="application/ld+json">
@@ -96,7 +98,7 @@
             <div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div>
             <div class="visual-floor"></div>
             <div class="look-image-wrap" id="lookImageWrap">
-              <img id="lookImage" src="assets/runway-tee-01.webp?v=4" alt="Five male models showcasing custom T-shirt necklines, sleeves, fabrics and prints" fetchpriority="high">
+              <img id="lookImage" src="assets/runway-tee-01.webp?v=4" alt="Five male models showcasing custom T-shirt necklines, sleeves, fabrics and prints" fetchpriority="high" decoding="async">
               <div class="image-grain"></div>
             </div>
             <div class="look-index"><span id="lookIndex">01</span><small> / 05</small></div>
@@ -116,6 +118,7 @@
               <button type="button" data-collection="4" aria-pressed="false">05</button>
             </div>
             <p class="scroll-hint"><span></span> SCROLL TO MOVE THROUGH THE COLLECTION</p>
+            <button class="skip-section" id="skipCollection" type="button">Skip collection <span>↓</span></button>
           </div>
         </div>
       </div>
@@ -139,8 +142,8 @@
             <p>A connected development-to-delivery process, with care at every stage.</p>
           </div>
           <div class="process-image-panel" id="processImagePanel">
-            <img class="process-image current" id="processImage" src="assets/process-brief.webp" alt="Fashion development sketch and fabric concept" loading="lazy">
-            <img class="process-image next" id="processImageNext" src="assets/process-develop.webp" alt="" aria-hidden="true" loading="lazy">
+            <img class="process-image current" id="processImage" src="assets/process-brief.webp" alt="Fashion development sketch and fabric concept" loading="lazy" decoding="async">
+            <img class="process-image next" id="processImageNext" src="assets/process-develop.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <div class="process-image-overlay"></div>
             <div class="process-corner-label"><span>CRAFTSMEN / PRODUCTION JOURNEY</span><span id="processMeta">01 — BRIEF</span></div>
             <div class="process-frame"></div>
@@ -159,6 +162,7 @@
               <button type="button" data-process="5" aria-pressed="false">06 <span>Deliver</span></button>
             </div>
             <p class="process-scroll-hint">SCROLL TO ADVANCE THE JOURNEY <span>↓</span></p>
+            <button class="skip-section" id="skipProcess" type="button">Skip process <span>↓</span></button>
           </div>
         </div>
       </div>
@@ -189,7 +193,7 @@
           </div>
         </div>
         <div class="network-map-card">
-          <img class="network-map-image" src="assets/india-network-map.webp?v=1" alt="Aesthetic map of India highlighting Craftsmen Fashions locations: Pune, Delhi, Ludhiana, Tiruppur and Surat" loading="lazy">
+          <img class="network-map-image" src="assets/india-network-map.webp?v=1" alt="Aesthetic map of India highlighting Craftsmen Fashions locations: Pune, Delhi, Ludhiana, Tiruppur and Surat" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
