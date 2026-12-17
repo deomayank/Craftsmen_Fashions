@@ -85,40 +85,45 @@
     </section>
 
     <section class="collection-wrap" id="collection" aria-labelledby="collectionHeading">
-      <div class="collection-scroll" id="collectionScroll">
-        <div class="collection-stage" id="collectionStage">
-          <div class="stage-kicker"><span>01 — THE COLLECTION</span><span>FIVE CATEGORIES / ENDLESS POSSIBILITIES</span></div>
-          <div class="collection-headline">
-            <p class="eyebrow">CONTEMPORARY MEN’S APPAREL</p>
-            <h2 id="collectionHeading">Five categories.<br><em>Infinite possibilities.</em></h2>
-            <p class="collection-intro">Choose your preferred fabric, colour and size. We can customise every garment to match your design, from its shape and details to prints and your brand logo. Everything is made according to your requirements.</p>
+      <div class="collection-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+          <span>T-shirts</span><span>Track pants</span><span>Joggers</span><span>Jackets</span><span>Hoodies</span>
+        </div>
+      </div>
+      <div class="collection-stage" id="collectionStage">
+        <div class="stage-kicker"><span>01 — THE COLLECTION</span><span>FIVE CATEGORIES / ENDLESS POSSIBILITIES</span></div>
+        <div class="collection-headline">
+          <p class="eyebrow">CONTEMPORARY MEN’S APPAREL</p>
+          <h2 id="collectionHeading">Five categories.<br><em>Infinite possibilities.</em></h2>
+          <p class="collection-intro">Choose your preferred fabric, colour and size. We can customise every garment to match your design, from its shape and details to prints and your brand logo. Everything is made according to your requirements.</p>
+        </div>
+        <div class="collection-visual">
+          <div class="visual-backlight"></div>
+          <div class="look-image-wrap" id="lookImageWrap">
+            <img id="lookImage" src="assets/runway-tee-01.webp?v=4" alt="Five male models showcasing custom T-shirt necklines, sleeves, fabrics and prints" fetchpriority="high" decoding="async">
           </div>
-          <div class="collection-visual">
-            <div class="visual-backlight"></div>
-            <div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div>
-            <div class="visual-floor"></div>
-            <div class="look-image-wrap" id="lookImageWrap">
-              <img id="lookImage" src="assets/runway-tee-01.webp?v=4" alt="Five male models showcasing custom T-shirt necklines, sleeves, fabrics and prints" fetchpriority="high" decoding="async">
-              <div class="image-grain"></div>
-            </div>
-            <div class="look-index"><span id="lookIndex">01</span><small> / 05</small></div>
-            <div class="look-angle" id="lookAngle">GROUP LINEUP / NECKLINE & SLEEVE STUDY</div>
-            <div class="look-progress"><i id="lookProgress"></i></div>
-          </div>
-          <div class="collection-copy">
-            <p class="collection-number" id="collectionNumber">01 / 05</p>
-            <h3 id="collectionName">T-shirts</h3>
-            <p id="collectionDescription">Create T-shirts that reflect your brand's identity. Choose your preferred fabrics, colours and sizes, with complete flexibility in neckline shapes, sleeve lengths, prints and custom brand placements.</p>
-            <div class="collection-tags" id="collectionTags"><span>Fabric Options</span><span>Custom Necklines</span><span>Sleeve Variations</span><span>Print &amp; Branding</span></div>
-            <div class="collection-selector" id="collectionSelector" aria-label="Collection categories">
-              <button class="active" type="button" data-collection="0" aria-pressed="true">01</button>
-              <button type="button" data-collection="1" aria-pressed="false">02</button>
-              <button type="button" data-collection="2" aria-pressed="false">03</button>
-              <button type="button" data-collection="3" aria-pressed="false">04</button>
-              <button type="button" data-collection="4" aria-pressed="false">05</button>
-            </div>
-            <p class="scroll-hint"><span></span> SCROLL TO MOVE THROUGH THE COLLECTION</p>
-            <button class="skip-section" id="skipCollection" type="button">Skip collection <span>↓</span></button>
+          <div class="look-index"><span id="lookIndex">01</span><small> / 05</small></div>
+          <div class="look-angle" id="lookAngle">GROUP LINEUP / NECKLINE & SLEEVE STUDY</div>
+          <div class="look-progress"><i id="lookProgress"></i></div>
+          <button class="slide-arrow slide-arrow-prev" id="collectionPrev" type="button" aria-label="Previous category">←</button>
+          <button class="slide-arrow slide-arrow-next" id="collectionNext" type="button" aria-label="Next category">→</button>
+        </div>
+        <div class="collection-copy">
+          <p class="collection-number" id="collectionNumber">01 / 05</p>
+          <h3 id="collectionName">T-shirts</h3>
+          <p id="collectionDescription">Create T-shirts that reflect your brand's identity. Choose your preferred fabrics, colours and sizes, with complete flexibility in neckline shapes, sleeve lengths, prints and custom brand placements.</p>
+          <div class="collection-tags" id="collectionTags"><span>Fabric Options</span><span>Custom Necklines</span><span>Sleeve Variations</span><span>Print &amp; Branding</span></div>
+          <div class="collection-selector" id="collectionSelector" aria-label="Collection categories">
+            <button class="active" type="button" data-collection="0" aria-pressed="true">01</button>
+            <button type="button" data-collection="1" aria-pressed="false">02</button>
+            <button type="button" data-collection="2" aria-pressed="false">03</button>
+            <button type="button" data-collection="3" aria-pressed="false">04</button>
+            <button type="button" data-collection="4" aria-pressed="false">05</button>
           </div>
         </div>
       </div>
@@ -133,36 +138,34 @@
     </section>
 
     <section class="process-wrap" id="process" aria-labelledby="processHeading">
-      <div class="process-scroll" id="processScroll">
-        <div class="process-stage" id="processStage">
-          <div class="stage-kicker"><span>02 — THE JOURNEY</span><span>FROM FABRIC TO FASHION</span></div>
-          <div class="process-title-block">
-            <p class="eyebrow">OUR PROCESS</p>
-            <h2 id="processHeading">From concept<br>to <em>creation.</em></h2>
-            <p>A connected development-to-delivery process, with care at every stage.</p>
-          </div>
-          <div class="process-image-panel" id="processImagePanel">
-            <img class="process-image current" id="processImage" src="assets/process-brief.webp" alt="Fashion development sketch and fabric concept" loading="lazy" decoding="async">
-            <img class="process-image next" id="processImageNext" src="assets/process-develop.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <div class="process-image-overlay"></div>
-            <div class="process-corner-label"><span>CRAFTSMEN / PRODUCTION JOURNEY</span><span id="processMeta">01 — BRIEF</span></div>
-            <div class="process-frame"></div>
-            <div class="process-caption" id="processCaption">MATERIAL STUDY / TEXTURE & HAND FEEL</div>
-          </div>
-          <div class="process-copy">
-            <div class="process-counter"><b id="processNumber">01</b><span></span><small>06</small></div>
-            <h3 id="processName">Brief</h3>
-            <p id="processDescription">Every great garment begins with the right material. We align on the brief, fabric direction, colour and intended feel.</p>
-            <div class="process-step-nav" id="processStepNav" aria-label="Process stages">
-              <button class="active" type="button" data-process="0" aria-pressed="true">01 <span>Brief</span></button>
-              <button type="button" data-process="1" aria-pressed="false">02 <span>Develop</span></button>
-              <button type="button" data-process="2" aria-pressed="false">03 <span>Approve</span></button>
-              <button type="button" data-process="3" aria-pressed="false">04 <span>Produce</span></button>
-              <button type="button" data-process="4" aria-pressed="false">05 <span>Inspect</span></button>
-              <button type="button" data-process="5" aria-pressed="false">06 <span>Deliver</span></button>
-            </div>
-            <p class="process-scroll-hint">SCROLL TO ADVANCE THE JOURNEY <span>↓</span></p>
-            <button class="skip-section" id="skipProcess" type="button">Skip process <span>↓</span></button>
+      <div class="process-stage" id="processStage">
+        <div class="stage-kicker"><span>02 — THE JOURNEY</span><span>FROM FABRIC TO FASHION</span></div>
+        <div class="process-title-block">
+          <p class="eyebrow">OUR PROCESS</p>
+          <h2 id="processHeading">From concept<br>to <em>creation.</em></h2>
+          <p>A connected development-to-delivery process, with care at every stage.</p>
+        </div>
+        <div class="process-image-panel" id="processImagePanel">
+          <img class="process-image current" id="processImage" src="assets/process-brief.webp" alt="Fashion development sketch and fabric concept" loading="lazy" decoding="async">
+          <img class="process-image next" id="processImageNext" src="assets/process-develop.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="process-image-overlay"></div>
+          <div class="process-corner-label"><span>CRAFTSMEN / PRODUCTION JOURNEY</span><span id="processMeta">01 — BRIEF</span></div>
+          <div class="process-frame"></div>
+          <div class="process-caption" id="processCaption">MATERIAL STUDY / TEXTURE & HAND FEEL</div>
+          <button class="slide-arrow slide-arrow-prev" id="processPrev" type="button" aria-label="Previous stage">←</button>
+          <button class="slide-arrow slide-arrow-next" id="processNext" type="button" aria-label="Next stage">→</button>
+        </div>
+        <div class="process-copy">
+          <div class="process-counter"><b id="processNumber">01</b><span></span><small>06</small></div>
+          <h3 id="processName">Brief</h3>
+          <p id="processDescription">Every great garment begins with the right material. We align on the brief, fabric direction, colour and intended feel.</p>
+          <div class="process-step-nav" id="processStepNav" aria-label="Process stages">
+            <button class="active" type="button" data-process="0" aria-pressed="true">01 <span>Brief</span></button>
+            <button type="button" data-process="1" aria-pressed="false">02 <span>Develop</span></button>
+            <button type="button" data-process="2" aria-pressed="false">03 <span>Approve</span></button>
+            <button type="button" data-process="3" aria-pressed="false">04 <span>Produce</span></button>
+            <button type="button" data-process="4" aria-pressed="false">05 <span>Inspect</span></button>
+            <button type="button" data-process="5" aria-pressed="false">06 <span>Deliver</span></button>
           </div>
         </div>
       </div>
@@ -207,7 +210,7 @@
         <a class="text-cta" href="#contact">Talk to our team <span>↗</span></a>
       </div>
       <div class="stats-grid">
-        <div><strong>28<span>+</span></strong><small>YEARS OF INDUSTRY EXPERIENCE</small></div>
+        <div><strong>03<span>+</span></strong><small>YEARS OF INDUSTRY EXPERIENCE</small></div>
         <div><strong>10–15</strong><small>BRANDS & CLIENTS SERVED</small></div>
         <div><strong>2L<span>+</span></strong><small>OWNED DELHI FACILITY / ANNUAL CAPACITY</small></div>
         <div><strong>5L<span>~</span></strong><small>EXTENDED NETWORK / ANNUAL CAPACITY</small></div>
